@@ -14,6 +14,36 @@ button{border:0;border-radius:12px;padding:13px 15px;background:linear-gradient(
 .bottom{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#11172aee;backdrop-filter:blur(16px);border-top:1px solid #303a56;padding:8px 5px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr)}.bottom button{background:transparent;color:#8793b1;margin:0;padding:5px 1px;font-size:9px;font-weight:600;border-radius:10px}.bottom button span{display:block;font-size:19px;margin-bottom:2px}.bottom button.active{color:#b8adff;background:#272545}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two>div{min-width:0}
 @media(min-width:600px){main{padding:22px}.stats{grid-template-columns:repeat(4,1fr)}.hero{padding:23px}}
+
+/* Motion system: subtle, fast, battery-friendly */
+@keyframes riseIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes floatLogo{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(4deg)}}
+@keyframes glowPulse{0%,100%{opacity:.22;transform:scale(.92)}50%{opacity:.65;transform:scale(1.08)}}
+@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes navPop{0%{transform:scale(.88)}65%{transform:scale(1.08)}100%{transform:scale(1)}}
+.logo{animation:floatLogo 4s ease-in-out infinite}
+.hero:after{animation:glowPulse 4s ease-in-out infinite}
+.hero{background-size:200% 200%;animation:shimmer 12s ease-in-out infinite alternate}
+.page.active{animation:riseIn .38s cubic-bezier(.2,.75,.25,1) both}
+.page.active .welcome{animation:riseIn .42s .03s both}
+.page.active .hero{animation:riseIn .48s .08s both,shimmer 12s ease-in-out infinite alternate}
+.page.active .stat{animation:riseIn .42s both}
+.page.active .stat:nth-child(2){animation-delay:.06s}
+.page.active .stat:nth-child(3){animation-delay:.12s}
+.page.active .stat:nth-child(4){animation-delay:.18s}
+.page.active .card{animation:riseIn .42s .14s both}
+button{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button:active{transform:scale(.96);filter:brightness(1.16)}
+.quick button{transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.quick button:active{transform:translateY(2px) scale(.97)}
+.stat,.card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.stat:active,.card:active{border-color:#6358dd}
+.bottom button.active span{display:inline-block;animation:navPop .28s ease}
+input{transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+input:focus{transform:translateY(-1px)}
+.result{animation:riseIn .25s ease both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style></head><body>
 <header><div class="top"><div class="brand"><div class="logo">✦</div><div><div class="eyebrow">SMART COMMERCE SUITE</div><h1>Marketing Engine</h1></div></div><span class="status">● OFFLINE MODE</span></div></header>
 <main>
