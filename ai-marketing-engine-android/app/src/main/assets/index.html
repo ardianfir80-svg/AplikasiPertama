@@ -1,69 +1,27 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101426"><title>AI Marketing Engine</title>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1020"><title>AI Marketing Engine</title>
 <style>
-:root{--bg:#0c1020;--panel:#171d32;--panel2:#202943;--line:#2b3552;--txt:#f4f6ff;--muted:#9ba7c4;--accent:#8b7cff;--cyan:#53d6c5;--gold:#f2c879}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,-apple-system,sans-serif;padding-bottom:88px}
-header{padding:22px 18px 18px;background:radial-gradient(ellipse at 90% 0%,#5546a9 0,transparent 48%),linear-gradient(135deg,#171d38,#101426);border-bottom:1px solid #303653}
-.top{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#9c8dff,#5b50d9);display:grid;place-items:center;font-size:21px;box-shadow:0 8px 24px #6c5ce755}.eyebrow{font-size:10px;letter-spacing:1.5px;color:#b9b5ff;font-weight:800}.brand h1{font-size:18px;margin:1px 0 0}.status{font-size:10px;color:#9fe8dc;border:1px solid #357d76;background:#143b3b;padding:6px 9px;border-radius:30px}
-main{max-width:760px;margin:auto;padding:16px}.page{display:none}.page.active{display:block}.welcome{margin:5px 0 17px}.welcome h2{font-size:23px;line-height:1.2;margin:0 0 5px}.welcome p{margin:0;color:var(--muted);font-size:12px}
-.hero{background:linear-gradient(120deg,#5546ad,#292e66 65%,#1d5362);border:1px solid #6d65c2;border-radius:20px;padding:18px;margin-bottom:14px;position:relative;overflow:hidden}.hero:after{content:'✦';position:absolute;right:17px;top:6px;font-size:80px;color:#ffffff15}.hero small{color:#d6d0ff;font-weight:700;letter-spacing:1px}.hero strong{display:block;font-size:27px;margin:5px 0}.hero p{margin:0;color:#e0e4ff;font-size:12px;max-width:85%}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{display:block;font-size:19px;margin-top:5px}.stat em{font-style:normal;color:var(--cyan);font-size:10px}
-.card{margin:12px 0}.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.card h3{font-size:15px;margin:0}.hint{font-size:11px;color:var(--muted)}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quick button{margin:0;padding:13px 6px;background:var(--panel2);border:1px solid var(--line);color:var(--txt);font-size:11px}.quick i{display:block;font-style:normal;font-size:20px;margin-bottom:5px}
-label{display:block;color:#b8c2da;font-size:12px;margin:12px 0 6px}input{width:100%;padding:12px 13px;background:#10172a;color:var(--txt);border:1px solid #35405f;border-radius:11px;font:inherit;outline:none}input:focus{border-color:var(--accent);box-shadow:0 0 0 2px #8b7cff22}
-button{border:0;border-radius:12px;padding:13px 15px;background:linear-gradient(110deg,#8b7cff,#6358dd);color:white;font-weight:750;font-size:13px;margin-top:13px;width:100%;cursor:pointer}.secondary{background:#28334e;color:#dce3ff;border:1px solid #3a4768}.result{padding:13px;background:#111a30;border:1px solid #334263;border-radius:12px;margin-top:12px;white-space:pre-wrap;color:#dce7ff;font-size:12px;line-height:1.6}.note{color:var(--muted);font-size:11px;line-height:1.5}.pill{display:inline-block;background:#153d3a;color:#91e8d8;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700}
-.bottom{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#11172aee;backdrop-filter:blur(16px);border-top:1px solid #303a56;padding:8px 5px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr)}.bottom button{background:transparent;color:#8793b1;margin:0;padding:5px 1px;font-size:9px;font-weight:600;border-radius:10px}.bottom button span{display:block;font-size:19px;margin-bottom:2px}.bottom button.active{color:#b8adff;background:#272545}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two>div{min-width:0}
-@media(min-width:600px){main{padding:22px}.stats{grid-template-columns:repeat(4,1fr)}.hero{padding:23px}}
-
-/* Motion system: subtle, fast, battery-friendly */
-@keyframes riseIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes floatLogo{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(4deg)}}
-@keyframes glowPulse{0%,100%{opacity:.22;transform:scale(.92)}50%{opacity:.65;transform:scale(1.08)}}
-@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
-@keyframes navPop{0%{transform:scale(.88)}65%{transform:scale(1.08)}100%{transform:scale(1)}}
-.logo{animation:floatLogo 4s ease-in-out infinite}
-.hero:after{animation:glowPulse 4s ease-in-out infinite}
-.hero{background-size:200% 200%;animation:shimmer 12s ease-in-out infinite alternate}
-.page.active{animation:riseIn .38s cubic-bezier(.2,.75,.25,1) both}
-.page.active .welcome{animation:riseIn .42s .03s both}
-.page.active .hero{animation:riseIn .48s .08s both,shimmer 12s ease-in-out infinite alternate}
-.page.active .stat{animation:riseIn .42s both}
-.page.active .stat:nth-child(2){animation-delay:.06s}
-.page.active .stat:nth-child(3){animation-delay:.12s}
-.page.active .stat:nth-child(4){animation-delay:.18s}
-.page.active .card{animation:riseIn .42s .14s both}
-button{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
-button:active{transform:scale(.96);filter:brightness(1.16)}
-.quick button{transition:transform .2s ease,border-color .2s ease,background .2s ease}
-.quick button:active{transform:translateY(2px) scale(.97)}
-.stat,.card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
-.stat:active,.card:active{border-color:#6358dd}
-.bottom button.active span{display:inline-block;animation:navPop .28s ease}
-input{transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
-input:focus{transform:translateY(-1px)}
-.result{animation:riseIn .25s ease both}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-
+:root{--bg:#0b1020;--panel:#151d33;--line:#2b3857;--text:#f5f6ff;--muted:#9eabc9;--violet:#8c7bff;--cyan:#54dfc4}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% -10%,#3d367b 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif;display:flex;flex-direction:column}
+header{padding:24px 20px 12px;display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,#a99aff,#5b50d8);display:grid;place-items:center;font-size:25px;box-shadow:0 10px 30px #7265ed55;animation:float 4s ease-in-out infinite}.brand small{font-size:10px;letter-spacing:2px;color:#bdb5ff;font-weight:800}.brand h1{font-size:18px;margin:0}
+main{width:100%;max-width:620px;margin:auto;padding:28px 20px 36px}.orb{width:112px;height:112px;margin:0 auto 24px;border-radius:36px;background:linear-gradient(145deg,#413c8a,#1c4961);display:grid;place-items:center;font-size:48px;box-shadow:0 0 70px #7265ed30;animation:breathe 4s ease-in-out infinite}
+h2{text-align:center;font-size:27px;line-height:1.18;margin:0 0 10px} .intro{text-align:center;color:var(--muted);font-size:13px;max-width:390px;margin:0 auto 28px}
+.panel{background:#151d33eF;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 22px 60px #0005}
+label{display:block;font-size:12px;font-weight:700;color:#c6cde2;margin:0 0 9px} .field{display:flex;align-items:center;gap:10px;background:#0c1428;border:1px solid #3b496c;border-radius:14px;padding:0 14px;transition:.2s}.field:focus-within{border-color:var(--violet);box-shadow:0 0 0 3px #8c7bff22}.field span{font-size:19px;color:#a99aff}.field input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:white;padding:16px 0;font:14px system-ui}.field input::placeholder{color:#7785a6}
+button{width:100%;border:0;border-radius:14px;padding:16px;margin-top:14px;background:linear-gradient(105deg,#9a87ff,#6557dc);color:white;font-size:14px;font-weight:800;box-shadow:0 10px 24px #6759df44;transition:transform .16s,filter .16s}button:active{transform:scale(.97);filter:brightness(1.12)}
+.hint{text-align:center;color:#8794b3;font-size:11px;margin:12px 4px 0}
+.status{display:none;margin-top:16px;padding:14px;border-radius:14px;background:#102e32;border:1px solid #28645f;color:#b9fff0;font-size:12px;line-height:1.6}.status.show{display:block;animation:rise .3s ease}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.step{background:#111a2e;border:1px solid #263451;border-radius:13px;padding:12px 8px;text-align:center;color:#c7d0e7;font-size:10px}.step b{display:block;font-size:19px;margin-bottom:5px}
+footer{text-align:center;color:#677493;font-size:10px;padding:18px}
+@keyframes float{50%{transform:translateY(-5px) rotate(3deg)}}@keyframes breathe{50%{transform:scale(1.04);box-shadow:0 0 85px #7265ed55}}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><div class="top"><div class="brand"><div class="logo">✦</div><div><div class="eyebrow">SMART COMMERCE SUITE</div><h1>Marketing Engine</h1></div></div><span class="status">● OFFLINE MODE</span></div></header>
-<main>
-<section class="page active" id="home"><div class="welcome"><h2>Selamat datang 👋</h2><p>Kelola strategi, konten, dan hasil pemasaran dari satu tempat.</p></div>
-<div class="hero"><small>AI MARKETING WORKSPACE</small><strong>Strategi lebih terarah.</strong><p>Rencanakan promosi, siapkan konten, dan pantau hasil pemasaran.</p></div>
-<div class="stats"><div class="stat"><span>Target pesanan / hari</span><b>150</b><em>Target bisnis</em></div><div class="stat"><span>Target biaya / pesanan</span><b>Rp500</b><em>Target efisiensi</em></div><div class="stat"><span>Anggaran iklan</span><b id="homeBudget">Rp0</b><em>Dari input strategi</em></div><div class="stat"><span>Mode pemasaran</span><b style="font-size:16px">Organik + Ads</b><em>Jika diizinkan</em></div></div>
-<div class="card"><div class="card-head"><h3>Akses cepat</h3><span class="hint">Pilih aktivitas</span></div><div class="quick"><button onclick="showPage('strategy')"><i>✧</i>Buat strategi</button><button onclick="showPage('content')"><i>▣</i>Konten</button><button onclick="showPage('review')"><i>▤</i>Hasil</button></div></div>
-<div class="card"><div class="card-head"><h3>Alur kerja</h3><span class="pill">DASHBOARD</span></div><p class="note">① Masukkan produk dan anggaran. ② Susun strategi pemasaran. ③ Siapkan konten promosi. ④ Catat hasil pemasaran untuk evaluasi.</p></div>
-</section>
-<section class="page" id="strategy"><div class="welcome"><h2>Strategi pemasaran</h2><p>Susun rencana promosi berdasarkan produk dan anggaran.</p></div><div class="card"><span class="pill">SATU PERINTAH</span><label>Link produk / nama produk</label><input id="product" placeholder="Tempel link atau nama produk"><label>Anggaran iklan harian (Rp)</label><input id="budget" type="number" value="0"><button onclick="plan()">Susun rencana pemasaran</button><div id="plan" class="result">Rencana akan tampil di sini.</div></div><div class="card"><h3>Prinsip pengeluaran aman</h3><p class="note">Anggaran iklan tidak boleh terlampaui. Jika anggaran nol, strategi beralih ke aktivitas organik yang diizinkan. Publikasi dan iklan otomatis belum tersedia di versi offline ini.</p></div></section>
-<section class="page" id="content"><div class="welcome"><h2>Konten pemasaran</h2><p>Siapkan materi promosi untuk kanal yang diizinkan.</p></div><div class="card"><label>Nama produk</label><input id="contentProduct" placeholder="Nama produk"><label>Keunggulan utama</label><input id="benefit" placeholder="Contoh: ringan, nyaman, anti licin"><label>Target pembeli</label><input id="audience" placeholder="Contoh: wanita bekerja"><button onclick="makeContent()">Buat konsep konten</button><div id="contentResult" class="result">Konsep konten akan tampil di sini.</div></div></section>
-<section class="page" id="review"><div class="welcome"><h2>Evaluasi kampanye</h2><p>Catat hasil nyata, utamakan pesanan yang selesai.</p></div><div class="card"><label>Pesanan selesai</label><input id="orders" type="number" value="0"><label>Biaya pemasaran aktual (Rp)</label><input id="spend" type="number" value="0"><label>Omzet pesanan selesai (Rp)</label><input id="revenue" type="number" value="0"><button onclick="save()">Simpan & evaluasi hasil</button><div id="eval" class="result">Belum ada evaluasi tersimpan.</div></div></section>
-</main>
-<nav class="bottom"><button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Beranda</button><button data-page="strategy" onclick="showPage('strategy')"><span>✧</span>Strategi</button><button data-page="content" onclick="showPage('content')"><span>▣</span>Konten</button><button data-page="review" onclick="showPage('review')"><span>▤</span>Hasil</button></nav>
+<header><div class="logo">✦</div><div class="brand"><small>SMART COMMERCE AI</small><h1>AI Marketing Engine</h1></div></header>
+<main><div class="orb">✧</div><h2>Serahkan pemasaran<br>kepada AI.</h2><p class="intro">Cukup masukkan link produk. AI dirancang untuk menganalisis, membuat materi promosi, menjalankan pemasaran yang diizinkan, lalu mengoptimalkan hasilnya.</p>
+<section class="panel"><label for="productLink">LINK PRODUK</label><div class="field"><span>↗</span><input id="productLink" type="url" inputmode="url" placeholder="https://link-produk-anda..." autocomplete="url"></div><button onclick="startMarketing()">✦ &nbsp; MULAI PEMASARAN</button><p class="hint">Tidak perlu mengisi tabel atau membuat strategi sendiri.</p><div id="status" class="status" role="status"></div></section>
+<div class="steps"><div class="step"><b>⌕</b>Analisis produk</div><div class="step"><b>✧</b>Buat promosi</div><div class="step"><b>↗</b>Optimalkan hasil</div></div></main>
+<footer>AI Marketing Engine · Pengeluaran iklan wajib dalam batas izin Anda.</footer>
 <script>
-const ids=['product','budget','orders','spend','revenue','contentProduct','benefit','audience'];
-function val(id){return Number(document.getElementById(id).value)||0}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
-function plan(){let p=document.getElementById('product').value.trim(),b=val('budget');document.getElementById('plan').textContent='Produk: '+(p||'Belum diisi')+'\nAnggaran iklan: Rp'+b.toLocaleString('id-ID')+'\n\nRencana: 1) Perbaiki judul dan kata kunci. 2) Buat 3 konten: manfaat, demonstrasi, bukti sosial yang benar. 3) Distribusikan secara organik di kanal yang diizinkan. 4) Jalankan iklan hanya dalam batas anggaran yang disetujui. 5) Evaluasi pesanan selesai, pembatalan, retur, dan laba.\n\n'+(b===0?'Anggaran iklan nol: prioritaskan SEO, konten organik, komunitas sesuai aturan, dan pendekatan kreator.':'Pastikan batas anggaran tidak terlampaui.') ;document.getElementById('homeBudget').textContent='Rp'+b.toLocaleString('id-ID')}
-function makeContent(){let p=document.getElementById('contentProduct').value.trim(),b=document.getElementById('benefit').value.trim(),a=document.getElementById('audience').value.trim();document.getElementById('contentResult').textContent=['Produk: '+(p||'Belum diisi'),'Target: '+(a||'Pembeli potensial'),'Ide video: tampilkan produk, demonstrasikan '+(b||'keunggulan utama')+', lalu ajak melihat produk.','Caption: Kenali '+(p||'produk ini')+'. Lihat detail dan pilih varian yang sesuai. Gunakan klaim yang bisa dibuktikan.'].join(String.fromCharCode(10));}
-function save(){let d={};ids.forEach(i=>d[i]=document.getElementById(i).value);localStorage.setItem('ame',JSON.stringify(d));let n=val('orders'),s=val('spend'),rev=val('revenue');document.getElementById('eval').textContent='Data tersimpan.\nBiaya per pesanan selesai: Rp'+(n?Math.round(s/n).toLocaleString('id-ID'):'0')+'\nOmzet dikurangi biaya pemasaran: Rp'+(rev-s).toLocaleString('id-ID')+'\nBelum merupakan laba bersih karena biaya produk, platform, dan retur perlu dihitung.'}
-try{let d=JSON.parse(localStorage.getItem('ame')||'{}');ids.forEach(i=>{if(d[i]!==undefined)document.getElementById(i).value=d[i]});if(d.budget)document.getElementById('homeBudget').textContent='Rp'+Number(d.budget).toLocaleString('id-ID')}catch(e){}
+function startMarketing(){const input=document.getElementById('productLink');const value=input.value.trim();const box=document.getElementById('status');if(!/^https?:\/\//i.test(value)){box.className='status show';box.textContent='Masukkan link produk yang diawali https:// atau http://.';return;}localStorage.setItem('ame_product_link',value);box.className='status show';box.textContent='Link produk tersimpan. Antarmuka satu-link sudah siap, tetapi layanan AI/backend belum terhubung. Karena itu analisis produk, pembuatan promosi, publikasi, dan optimasi otomatis belum dapat dijalankan dari APK ini. Koneksi layanan AI dan kanal pemasaran resmi harus diaktifkan terlebih dahulu.';}
+const saved=localStorage.getItem('ame_product_link');if(saved)document.getElementById('productLink').value=saved;
 </script></body></html>
