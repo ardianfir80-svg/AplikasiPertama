@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#090d18"><title>Facebook Viral Booster</title>
+<style>
+:root{--bg:#090d18;--panel:#121a2b;--line:#26334d;--muted:#9aa8c1;--white:#f4f7ff;--purple:#8968ff;--cyan:#42d6d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -5%,#252052 0,transparent 38%),var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:20px 16px 32px}
+.wrap{max-width:560px;margin:auto}.top{display:flex;align-items:center;gap:12px;margin:8px 0 24px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#8b67ff,#35c9d1);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 28px #5b52d855}.brand{font-weight:800;letter-spacing:.2px}.sub{font-size:12px;color:var(--muted);margin-top:2px}
+.hero{padding:22px 20px;border:1px solid #3d3a72;border-radius:24px;background:linear-gradient(135deg,#1d2140,#141d31 72%);box-shadow:0 14px 40px #0005}.eyebrow{color:#b8a9ff;font-size:11px;font-weight:800;letter-spacing:1.5px}.hero h1{font-size:27px;line-height:1.14;margin:10px 0}.hero p{color:#c0c9dc;line-height:1.55;margin:0;font-size:13px}
+.card{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}.label{font-weight:750;margin-bottom:10px;display:block}.field{width:100%;background:#0b1220;border:1px solid #35415b;border-radius:13px;padding:15px;color:white;font-size:14px;outline:none}.field:focus{border-color:var(--purple)}button{border:0;border-radius:13px;padding:14px 16px;font-weight:800;font-size:14px;cursor:pointer}.primary{width:100%;margin-top:12px;color:white;background:linear-gradient(100deg,#7859f6,#3e9fe9);box-shadow:0 8px 20px #5748d944}.secondary{background:#202b41;color:#dce5f8}.hint{color:var(--muted);font-size:11px;line-height:1.5;margin-top:10px}
+.section-title{font-weight:800;margin:22px 2px 10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#121a2b;border:1px solid var(--line);border-radius:17px;padding:15px;min-height:115px}.ico{font-size:21px}.tile b{display:block;font-size:13px;margin:8px 0 4px}.tile span{font-size:11px;color:var(--muted);line-height:1.4;display:block}
+.result{display:none}.result.show{display:block}.status{display:flex;align-items:center;gap:8px;color:#82e5d3;font-size:12px;font-weight:700}.point{padding:13px 0;border-bottom:1px solid var(--line)}.point:last-child{border:0}.point b{font-size:13px}.point p{margin:5px 0 0;color:#b3bfd3;font-size:12px;line-height:1.5}.notice{font-size:11px;color:#aeb9cc;line-height:1.55;background:#0c1422;border:1px solid #28344a;border-radius:12px;padding:12px;margin-top:12px}
+.footer{text-align:center;color:#78869f;font-size:10px;margin:22px 0 0}
+</style></head><body><main class="wrap">
+<header class="top"><div class="logo">✦</div><div><div class="brand">FACEBOOK VIRAL BOOSTER</div><div class="sub">Smart reach & content diagnostics</div></div></header>
+<section class="hero"><div class="eyebrow">GROW YOUR REACH</div><h1>Bantu postingan terus ditemukan.</h1><p>Periksa faktor yang mungkin membuat jangkauan berhenti, lalu dapatkan langkah optimasi yang bisa langsung dilakukan.</p></section>
+<section class="card"><label class="label" for="url">Tempel link postingan Facebook</label><input class="field" id="url" type="url" placeholder="https://www.facebook.com/..."><button class="primary" onclick="analyze()">✦ ANALISIS POSTINGAN</button><div class="hint">Gunakan tautan postingan publik atau postingan milik Anda. Analisis awal ini belum membaca insight privat Facebook.</div></section>
+<section class="result card" id="result"><div class="status">● ANALISIS AWAL SELESAI</div><div id="points"></div><button class="secondary" style="width:100%;margin-top:12px" onclick="openPost()">BUKA POSTINGAN</button><div class="notice">Catatan: aplikasi belum terhubung ke Meta Insights. Angka view, retensi, negara penonton, dan status rekomendasi tidak akan ditebak. Integrasi data otomatis memerlukan otorisasi Meta dan izin API yang sesuai.</div></section>
+<div class="section-title">Pusat optimasi</div><div class="grid">
+<div class="tile"><div class="ico">🎯</div><b>Kelayakan rekomendasi</b><span>Periksa status rekomendasi di Dasbor Profesional.</span></div>
+<div class="tile"><div class="ico">⏱️</div><b>Retensi penonton</b><span>Identifikasi titik awal yang membuat orang bertahan.</span></div>
+<div class="tile"><div class="ico">🌎</div><b>Audiens global</b><span>Optimasi bahasa, konteks, dan relevansi lintas negara.</span></div>
+<div class="tile"><div class="ico">📈</div><b>Pertumbuhan organik</b><span>Fokus pada orisinalitas, share, dan interaksi bermakna.</span></div>
+</div>
+<div class="footer">Versi 1.0 • Tidak menjamin FYP atau jumlah tayangan tertentu</div>
+</main>
+<script>
+let current="";
+function analyze(){
+ const v=document.getElementById('url').value.trim();
+ let u;try{u=new URL(v)}catch(e){alert('Masukkan link Facebook yang lengkap.');return}
+ if(!['facebook.com','www.facebook.com','m.facebook.com','fb.watch','www.fb.watch'].includes(u.hostname)){alert('Link harus berasal dari Facebook atau fb.watch.');return}
+ current=v;
+ const items=[
+ ['1. Periksa status rekomendasi','Buka Dasbor Profesional → Status akun/Kualitas akun. Pastikan konten dan profil memenuhi syarat rekomendasi.'],
+ ['2. Evaluasi 3 detik pertama','Pastikan bagian pembuka langsung menunjukkan momen paling menarik; hindari intro panjang.'],
+ ['3. Periksa retensi dan distribusi','Bandingkan waktu tonton rata-rata, penayangan 3 detik, share, dan jangkauan non-pengikut di insight jika tersedia.'],
+ ['4. Pastikan konten orisinal','Gunakan materi yang Anda buat atau berhak gunakan. Hindari unggah ulang berulang dan watermark platform lain.'],
+ ['5. Buat percobaan terukur','Uji satu perubahan setiap kali—pembuka, durasi, atau caption—lalu bandingkan hasil beberapa postingan.']
+ ];
+ document.getElementById('points').innerHTML=items.map(x=>'<div class="point"><b>'+x[0]+'</b><p>'+x[1]+'</p></div>').join('');
+ document.getElementById('result').classList.add('show');
+ document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function openPost(){if(current&&window.AndroidBridge)AndroidBridge.openLink(current);else if(current)location.href=current}
+</script></body></html>
