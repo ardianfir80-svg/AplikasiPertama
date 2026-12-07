@@ -9,6 +9,9 @@ import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.Bitmap;
+import android.widget.ImageView;
+import android.widget.HorizontalScrollView;
 import android.media.audiofx.BassBoost;
 import android.media.audiofx.Equalizer;
 import android.net.Uri;
@@ -197,10 +200,9 @@ public class MainActivity extends Activity {
         scroll.addView(list);
         content.addView(scroll, lp(-1, 0, 1));
         if (items.isEmpty()) {
-            TextView empty = label(hasMediaPermission()
-                    ? "Belum ada file ditemukan di perangkat."
-                    : "Izinkan akses media untuk memuat koleksi lokal.", 13, MUTED, false);
-            empty.setPadding(dp(8), dp(24), dp(8), dp(24));
+            TextView empty = label(audio ? "Belum ada musik ditemukan." : "Belum ada video ditemukan di perangkat.", 13, MUTED, false);
+            empty.setGravity(Gravity.CENTER);
+            empty.setPadding(dp(8), dp(32), dp(8), dp(32));
             list.addView(empty);
             return;
         }
@@ -208,15 +210,53 @@ public class MainActivity extends Activity {
             final int index = i;
             MediaEntry item = items.get(i);
             LinearLayout row = new LinearLayout(this);
-            row.setOrientation(LinearLayout.VERTICAL);
-            row.setPadding(dp(14), dp(12), dp(14), dp(12));
-            row.setBackground(round(PANEL, 14));
-            LinearLayout.LayoutParams rp = lp(-1, -2); rp.bottomMargin = dp(8);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(dp(10), dp(10), dp(12), dp(10));
+            row.setBackground(round(PANEL, 15));
+            LinearLayout.LayoutParams rp = lp(-1, -2); rp.bottomMargin = dp(9);
             list.addView(row, rp);
-            row.addView(label(item.title, 14, WHITE, true));
+
+            ImageView art = new ImageView(this);
+            art.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            art.setBackground(round(PANEL2, 11));
+            LinearLayout.LayoutParams ap = lp(dp(audio ? 54 : 112), dp(audio ? 54 : 76));
+            row.addView(art, ap);
+            if (audio) {
+                art.setImageDrawable(getDrawable(android.R.drawable.ic_media_play));
+                art.setColorFilter(BLUE);
+                art.setPadding(dp(14), dp(14), dp(14), dp(14));
+            } else {
+                try {
+                    Bitmap thumb;
+                    if (Build.VERSION.SDK_INT >= 29) {
+                        thumb = getContentResolver().loadThumbnail(item.uri, new android.util.Size(dp(224), dp(152)), null);
+                    } else {
+                        long id = android.content.ContentUris.parseId(item.uri);
+                        thumb = MediaStore.Video.Thumbnails.getThumbnail(getContentResolver(), id,
+                                MediaStore.Video.Thumbnails.MINI_KIND, null);
+                    }
+                    if (thumb != null) art.setImageBitmap(thumb);
+                    else art.setImageResource(android.R.drawable.ic_media_play);
+                } catch (Exception ex) {
+                    art.setImageResource(android.R.drawable.ic_media_play);
+                }
+            }
+
+            LinearLayout info = new LinearLayout(this);
+            info.setOrientation(LinearLayout.VERTICAL);
+            info.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(0, -2, 1);
+            ip.leftMargin = dp(12);
+            row.addView(info, ip);
+            TextView name = label(item.title, 14, WHITE, true);
+            name.setMaxLines(2);
+            info.addView(name);
             TextView meta = label(item.subtitle + (item.duration > 0 ? "  •  " + time(item.duration) : ""), 11, MUTED, false);
-            LinearLayout.LayoutParams mp = lp(-1, -2); mp.topMargin = dp(4);
-            row.addView(meta, mp);
+            LinearLayout.LayoutParams mp = lp(-1, -2); mp.topMargin = dp(5);
+            info.addView(meta, mp);
+            TextView playIcon = label("▶", 18, BLUE, true);
+            row.addView(playIcon);
             row.setOnClickListener(v -> playItem(item, audio, index));
         }
     }
@@ -236,78 +276,122 @@ public class MainActivity extends Activity {
     }
 
     private void showEqualizer() {
-        LinearLayout card = card();
-        content.addView(card, lp(-1, -2));
-        card.addView(label("SOUND LAB", 12, BLUE, true));
-        TextView heading = label("Equalizer", 23, WHITE, true);
-        LinearLayout.LayoutParams hp = lp(-1, -2); hp.topMargin = dp(5);
-        card.addView(heading, hp);
-        TextView note = label("Efek memakai audio engine Android. Jumlah band mengikuti dukungan perangkat.", 12, MUTED, false);
-        LinearLayout.LayoutParams nt = lp(-1, -2); nt.topMargin = dp(5);
-        card.addView(note, nt);
+        LinearLayout hero = card();
+        hero.setBackground(round(PANEL2, 20));
+        content.addView(hero, lp(-1, -2));
+        hero.addView(label("WAVE SOUND ENGINE  •  LIVE DSP", 10, BLUE, true));
+        TextView heading = label("Equalizer", 27, WHITE, true);
+        LinearLayout.LayoutParams h = lp(-1, -2); h.topMargin = dp(5);
+        hero.addView(heading, h);
+        TextView desc = label("Atur karakter suara sesuai selera", 12, MUTED, false);
+        LinearLayout.LayoutParams d = lp(-1, -2); d.topMargin = dp(3);
+        hero.addView(desc, d);
 
-        Button refresh = button("AKTIFKAN / MUAT ULANG EQUALIZER", BLUE);
-        LinearLayout.LayoutParams rr = lp(-1, dp(48)); rr.topMargin = dp(14);
-        card.addView(refresh, rr);
-        refresh.setOnClickListener(v -> attachAudioEffects());
-
-        LinearLayout effectStatus = card();
-        LinearLayout.LayoutParams es = lp(-1, -2); es.topMargin = dp(12);
-        content.addView(effectStatus, es);
-        effectStatus.addView(label("STATUS EFEK AUDIO", 11, PURPLE, true));
-        TextView effectInfo = label("Pilih dan putar lagu dahulu. Equalizer terhubung ke sesi audio pemutar.", 12, MUTED, false);
-        LinearLayout.LayoutParams ei = lp(-1, -2); ei.topMargin = dp(8);
-        effectStatus.addView(effectInfo, ei);
-        if (equalizer != null) {
-            try {
-                effectInfo.setText("Equalizer aktif • " + equalizer.getNumberOfBands() + " band tersedia pada perangkat ini.");
-            } catch (Exception ignored) {}
+        HorizontalScrollView presetScroll = new HorizontalScrollView(this);
+        presetScroll.setHorizontalScrollBarEnabled(false);
+        LinearLayout presets = new LinearLayout(this);
+        presets.setOrientation(LinearLayout.HORIZONTAL);
+        presetScroll.addView(presets);
+        LinearLayout.LayoutParams ps = lp(-1, dp(44)); ps.topMargin = dp(14);
+        hero.addView(presetScroll, ps);
+        String[] names = {"FLAT", "BASS", "VOCAL", "POP", "ROCK", "JAZZ"};
+        for (String n : names) {
+            Button b = button(n, BLUE);
+            b.setTextSize(10);
+            LinearLayout.LayoutParams p = lp(dp(82), -1); p.rightMargin = dp(7);
+            presets.addView(b, p);
+            b.setOnClickListener(v -> applyPreset(n));
         }
 
+        LinearLayout stateCard = card();
+        LinearLayout.LayoutParams sc = lp(-1, -2); sc.topMargin = dp(10);
+        content.addView(stateCard, sc);
+        TextView state = label(equalizer == null ? "●  MENUNGGU AUDIO" : "●  AUDIO ENGINE AKTIF",
+                11, equalizer == null ? MUTED : BLUE, true);
+        stateCard.addView(state);
+        TextView hint = label(equalizer == null
+                ? "Putar lagu terlebih dahulu, lalu tekan HUBUNGKAN DSP."
+                : "Pengaturan diterapkan langsung ke sesi pemutar.", 11, MUTED, false);
+        LinearLayout.LayoutParams ht = lp(-1, -2); ht.topMargin = dp(5);
+        stateCard.addView(hint, ht);
+        Button connect = button("HUBUNGKAN / MUAT ULANG DSP", PURPLE);
+        LinearLayout.LayoutParams cb = lp(-1, dp(44)); cb.topMargin = dp(10);
+        stateCard.addView(connect, cb);
+        connect.setOnClickListener(v -> attachAudioEffects());
+
         ScrollView scroll = new ScrollView(this);
-        LinearLayout bands = new LinearLayout(this);
-        bands.setOrientation(LinearLayout.VERTICAL);
-        scroll.addView(bands);
-        LinearLayout.LayoutParams bp = lp(-1, 0); bp.weight = 1; bp.topMargin = dp(12);
-        content.addView(scroll, bp);
+        LinearLayout controls = new LinearLayout(this);
+        controls.setOrientation(LinearLayout.VERTICAL);
+        scroll.addView(controls);
+        LinearLayout.LayoutParams cp = lp(-1, 0); cp.weight = 1; cp.topMargin = dp(10);
+        content.addView(scroll, cp);
+
         if (equalizer == null) {
-            TextView unavailable = label("Equalizer belum terhubung. Putar audio, lalu tekan tombol muat ulang. Beberapa perangkat atau output audio mungkin tidak menyediakan efek.", 13, MUTED, false);
-            unavailable.setPadding(dp(8), dp(16), dp(8), dp(16));
-            bands.addView(unavailable);
+            TextView wait = label("Equalizer akan aktif setelah audio diputar dan sesi efek tersedia.", 13, MUTED, false);
+            wait.setGravity(Gravity.CENTER);
+            wait.setPadding(dp(12), dp(24), dp(12), dp(24));
+            controls.addView(wait);
             return;
         }
         try {
             short[] range = equalizer.getBandLevelRange();
             int min = range[0], max = range[1];
             short count = equalizer.getNumberOfBands();
+            LinearLayout eqCard = card();
+            controls.addView(eqCard, lp(-1, -2));
+            eqCard.addView(label("FREQUENCY BANDS", 11, BLUE, true));
             for (short band = 0; band < count; band++) {
                 final short b = band;
-                int freq = equalizer.getCenterFreq(b) / 1000;
-                LinearLayout row = new LinearLayout(this);
-                row.setOrientation(LinearLayout.VERTICAL);
-                row.setPadding(dp(14), dp(10), dp(14), dp(10));
-                row.setBackground(round(PANEL, 12));
-                LinearLayout.LayoutParams rp = lp(-1, -2); rp.bottomMargin = dp(7);
-                bands.addView(row, rp);
-                row.addView(label(freq + " Hz", 12, WHITE, true));
+                int hz = equalizer.getCenterFreq(b) / 1000;
+                LinearLayout line = new LinearLayout(this);
+                line.setOrientation(LinearLayout.VERTICAL);
+                LinearLayout.LayoutParams lpLine = lp(-1, -2); lpLine.topMargin = dp(10);
+                eqCard.addView(line, lpLine);
+                LinearLayout top = new LinearLayout(this);
+                top.setGravity(Gravity.CENTER_VERTICAL);
+                line.addView(top);
+                top.addView(label(hz >= 1000 ? (hz / 1000) + " kHz" : hz + " Hz", 12, WHITE, true),
+                        new LinearLayout.LayoutParams(0, -2, 1));
+                TextView db = label(String.format(Locale.US, "%+.1f dB", equalizer.getBandLevel(b) / 100f), 11, BLUE, true);
+                top.addView(db);
                 SeekBar seek = new SeekBar(this);
                 seek.setMax(max - min);
                 seek.setProgress(equalizer.getBandLevel(b) - min);
-                row.addView(seek, lp(-1, dp(34)));
+                if (Build.VERSION.SDK_INT >= 21) {
+                    seek.setProgressTintList(android.content.res.ColorStateList.valueOf(BLUE));
+                    seek.setThumbTintList(android.content.res.ColorStateList.valueOf(Color.rgb(130, 190, 255)));
+                }
+                line.addView(seek, lp(-1, dp(32)));
                 seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-                    @Override public void onProgressChanged(SeekBar s, int value, boolean user) {
+                    @Override public void onProgressChanged(SeekBar bar, int value, boolean user) {
                         if (user && equalizer != null) {
-                            try { equalizer.setBandLevel(b, (short) (value + min)); }
+                            short level = (short)(value + min);
+                            try { equalizer.setBandLevel(b, level); db.setText(String.format(Locale.US, "%+.1f dB", level / 100f)); }
                             catch (Exception ignored) {}
                         }
                     }
-                    @Override public void onStartTrackingTouch(SeekBar s) {}
-                    @Override public void onStopTrackingTouch(SeekBar s) {}
+                    @Override public void onStartTrackingTouch(SeekBar bar) {}
+                    @Override public void onStopTrackingTouch(SeekBar bar) {}
                 });
             }
-            addPresets(bands);
+            LinearLayout bassCard = card();
+            LinearLayout.LayoutParams bc = lp(-1, -2); bc.topMargin = dp(10);
+            controls.addView(bassCard, bc);
+            bassCard.addView(label("BASS BOOST", 11, PURPLE, true));
+            SeekBar bass = new SeekBar(this);
+            bass.setMax(1000);
+            bass.setProgress(bassBoost != null && bassBoost.getStrengthSupported() ? bassBoost.getRoundedStrength() : 0);
+            if (Build.VERSION.SDK_INT >= 21) bass.setProgressTintList(android.content.res.ColorStateList.valueOf(PURPLE));
+            bassCard.addView(bass, lp(-1, dp(38)));
+            bass.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+                @Override public void onProgressChanged(SeekBar bar, int value, boolean user) {
+                    if (user && bassBoost != null) try { bassBoost.setStrength((short)value); } catch (Exception ignored) {}
+                }
+                @Override public void onStartTrackingTouch(SeekBar bar) {}
+                @Override public void onStopTrackingTouch(SeekBar bar) {}
+            });
         } catch (Exception e) {
-            bands.addView(label("Tidak dapat membaca band equalizer perangkat ini.", 13, MUTED, false));
+            controls.addView(label("Band equalizer tidak tersedia pada output audio ini.", 13, MUTED, false));
         }
     }
 
