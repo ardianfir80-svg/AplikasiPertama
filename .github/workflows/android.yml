@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - main
+      - convert-first-app-to-music-player
 
 jobs:
   build:
@@ -23,6 +24,8 @@ jobs:
 
       - name: Siapkan Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
       - name: Siapkan Android SDK
         uses: android-actions/setup-android@v4
