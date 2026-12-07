@@ -292,7 +292,7 @@ public class MainActivity extends Activity {
                 row.addView(label(freq + " Hz", 12, WHITE, true));
                 SeekBar seek = new SeekBar(this);
                 seek.setMax(max - min);
-                seek.setProgress(equalizer.get bandLevel(b) - min);
+                seek.setProgress(equalizer.getBandLevel(b) - min);
                 row.addView(seek, lp(-1, dp(34)));
                 seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
                     @Override public void onProgressChanged(SeekBar s, int value, boolean user) {
