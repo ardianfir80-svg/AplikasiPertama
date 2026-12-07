@@ -10,6 +10,11 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.media.MediaMetadataRetriever;
 import android.widget.ImageView;
 import android.widget.HorizontalScrollView;
 import android.media.audiofx.BassBoost;
@@ -223,9 +228,14 @@ public class MainActivity extends Activity {
             LinearLayout.LayoutParams ap = lp(dp(audio ? 54 : 112), dp(audio ? 54 : 76));
             row.addView(art, ap);
             if (audio) {
-                art.setImageDrawable(getDrawable(android.R.drawable.ic_media_play));
-                art.setColorFilter(BLUE);
-                art.setPadding(dp(14), dp(14), dp(14), dp(14));
+                Bitmap cover = loadAudioArtwork(item.uri);
+                if (cover != null) {
+                    art.setImageBitmap(cover);
+                } else {
+                    art.setImageDrawable(getDrawable(android.R.drawable.ic_media_play));
+                    art.setColorFilter(BLUE);
+                    art.setPadding(dp(14), dp(14), dp(14), dp(14));
+                }
             } else {
                 try {
                     Bitmap thumb;
@@ -340,39 +350,46 @@ public class MainActivity extends Activity {
             LinearLayout eqCard = card();
             controls.addView(eqCard, lp(-1, -2));
             eqCard.addView(label("FREQUENCY BANDS", 11, BLUE, true));
+            HorizontalScrollView bandScroll = new HorizontalScrollView(this);
+            bandScroll.setHorizontalScrollBarEnabled(false);
+            LinearLayout bandRow = new LinearLayout(this);
+            bandRow.setOrientation(LinearLayout.HORIZONTAL);
+            bandRow.setGravity(Gravity.BOTTOM);
+            bandScroll.addView(bandRow);
+            LinearLayout.LayoutParams bandScrollParams = lp(-1, dp(205));
+            bandScrollParams.topMargin = dp(12);
+            eqCard.addView(bandScroll, bandScrollParams);
             for (short band = 0; band < count; band++) {
                 final short b = band;
                 int hz = equalizer.getCenterFreq(b) / 1000;
-                LinearLayout line = new LinearLayout(this);
-                line.setOrientation(LinearLayout.VERTICAL);
-                LinearLayout.LayoutParams lpLine = lp(-1, -2); lpLine.topMargin = dp(10);
-                eqCard.addView(line, lpLine);
-                LinearLayout top = new LinearLayout(this);
-                top.setGravity(Gravity.CENTER_VERTICAL);
-                line.addView(top);
-                top.addView(label(hz >= 1000 ? (hz / 1000) + " kHz" : hz + " Hz", 12, WHITE, true),
-                        new LinearLayout.LayoutParams(0, -2, 1));
-                TextView db = label(String.format(Locale.US, "%+.1f dB", equalizer.getBandLevel(b) / 100f), 11, BLUE, true);
-                top.addView(db);
-                SeekBar seek = new SeekBar(this);
-                seek.setMax(max - min);
-                seek.setProgress(equalizer.getBandLevel(b) - min);
-                if (Build.VERSION.SDK_INT >= 21) {
-                    seek.setProgressTintList(android.content.res.ColorStateList.valueOf(BLUE));
-                    seek.setThumbTintList(android.content.res.ColorStateList.valueOf(Color.rgb(130, 190, 255)));
-                }
-                line.addView(seek, lp(-1, dp(32)));
-                seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-                    @Override public void onProgressChanged(SeekBar bar, int value, boolean user) {
-                        if (user && equalizer != null) {
-                            short level = (short)(value + min);
-                            try { equalizer.setBandLevel(b, level); db.setText(String.format(Locale.US, "%+.1f dB", level / 100f)); }
-                            catch (Exception ignored) {}
-                        }
+                LinearLayout column = new LinearLayout(this);
+                column.setOrientation(LinearLayout.VERTICAL);
+                column.setGravity(Gravity.CENTER_HORIZONTAL);
+                LinearLayout.LayoutParams columnParams = lp(dp(52), -1);
+                columnParams.rightMargin = dp(5);
+                bandRow.addView(column, columnParams);
+                TextView db = label(String.format(Locale.US, "%+.1f", equalizer.getBandLevel(b) / 100f), 10, BLUE, true);
+                db.setGravity(Gravity.CENTER);
+                column.addView(db, lp(-1, dp(20)));
+                VerticalLevelSlider slider = new VerticalLevelSlider(this, min, max,
+                        equalizer.getBandLevel(b));
+                LinearLayout.LayoutParams sliderParams = lp(dp(38), 0);
+                sliderParams.weight = 1;
+                sliderParams.topMargin = dp(5);
+                sliderParams.bottomMargin = dp(5);
+                column.addView(slider, sliderParams);
+                slider.setOnLevelChanged(value -> {
+                    if (equalizer != null) {
+                        short level = (short)value;
+                        try {
+                            equalizer.setBandLevel(b, level);
+                            db.setText(String.format(Locale.US, "%+.1f", level / 100f));
+                        } catch (Exception ignored) {}
                     }
-                    @Override public void onStartTrackingTouch(SeekBar bar) {}
-                    @Override public void onStopTrackingTouch(SeekBar bar) {}
                 });
+                TextView frequency = label(hz >= 1000 ? (hz / 1000) + "k" : hz + "", 10, WHITE, true);
+                frequency.setGravity(Gravity.CENTER);
+                column.addView(frequency, lp(-1, dp(22)));
             }
             LinearLayout bassCard = card();
             LinearLayout.LayoutParams bc = lp(-1, -2); bc.topMargin = dp(10);
@@ -526,6 +543,76 @@ public class MainActivity extends Activity {
         if (requestCode == REQUEST_MEDIA) {
             if (hasMediaPermission()) scanMedia();
             else Toast.makeText(this, "Izin media diperlukan untuk membaca file lokal", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private Bitmap loadAudioArtwork(Uri uri) {
+        MediaMetadataRetriever retriever = new MediaMetadataRetriever();
+        try {
+            retriever.setDataSource(this, uri);
+            byte[] picture = retriever.getEmbeddedPicture();
+            if (picture != null) return android.graphics.BitmapFactory.decodeByteArray(picture, 0, picture.length);
+        } catch (Exception ignored) {
+        } finally {
+            try { retriever.release(); } catch (Exception ignored) {}
+        }
+        return null;
+    }
+
+    private interface LevelChangedListener {
+        void onChanged(int value);
+    }
+
+    private class VerticalLevelSlider extends View {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final int minValue;
+        private final int maxValue;
+        private int value;
+        private LevelChangedListener listener;
+
+        VerticalLevelSlider(Context context, int minValue, int maxValue, int value) {
+            super(context);
+            this.minValue = minValue;
+            this.maxValue = maxValue;
+            this.value = Math.max(minValue, Math.min(maxValue, value));
+            setLayerType(View.LAYER_TYPE_SOFTWARE, null);
+        }
+
+        void setOnLevelChanged(LevelChangedListener listener) {
+            this.listener = listener;
+        }
+
+        @Override protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            float cx = getWidth() / 2f;
+            float top = dp(8);
+            float bottom = getHeight() - dp(8);
+            float trackWidth = dp(5);
+            float fraction = (value - minValue) / (float)Math.max(1, maxValue - minValue);
+            float thumbY = bottom - fraction * (bottom - top);
+            paint.setColor(Color.rgb(53, 68, 96));
+            canvas.drawRoundRect(new RectF(cx - trackWidth / 2, top, cx + trackWidth / 2, bottom),
+                    trackWidth, trackWidth, paint);
+            paint.setColor(BLUE);
+            canvas.drawRoundRect(new RectF(cx - trackWidth / 2, thumbY, cx + trackWidth / 2, bottom),
+                    trackWidth, trackWidth, paint);
+            paint.setColor(Color.rgb(130, 190, 255));
+            canvas.drawCircle(cx, thumbY, dp(7), paint);
+        }
+
+        @Override public boolean onTouchEvent(MotionEvent event) {
+            if (event.getAction() == MotionEvent.ACTION_DOWN ||
+                    event.getAction() == MotionEvent.ACTION_MOVE ||
+                    event.getAction() == MotionEvent.ACTION_UP) {
+                float top = dp(8);
+                float bottom = getHeight() - dp(8);
+                float fraction = 1f - Math.max(0f, Math.min(1f, (event.getY() - top) / Math.max(1f, bottom - top)));
+                value = minValue + Math.round(fraction * (maxValue - minValue));
+                invalidate();
+                if (listener != null) listener.onChanged(value);
+                return true;
+            }
+            return true;
         }
     }
 
