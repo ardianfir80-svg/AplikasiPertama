@@ -3,6 +3,7 @@ package com.example.aplikasipertama;
 import android.Manifest;
 import android.app.Activity;
 import android.content.ContentUris;
+import android.content.Context;
 import android.content.ContentValues;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
