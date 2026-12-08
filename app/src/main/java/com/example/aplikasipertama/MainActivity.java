@@ -651,3 +651,5 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 }
+
+// Build verification trigger: media player branch.
